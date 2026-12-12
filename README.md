@@ -1,6 +1,6 @@
-# ⚡ EnerjisahaDA (Python)
+# ⚡ EnerjiSahada (Python)
 
-Google AppSheet'te geliştirilen **EnerjisahaDA** saha arıza / bakım / İSG uygulamasının
+Google AppSheet'te geliştirilen **EnerjiSahada** saha arıza / bakım / İSG uygulamasının
 Python + [Streamlit](https://streamlit.io) ile yeniden yazılmış sürümü. Veriler yerel bir
 SQLite veritabanında tutulur; Google Sheets'ten indirilen Excel dosyaları içe aktarılabilir.
 

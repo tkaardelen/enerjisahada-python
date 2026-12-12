@@ -1,4 +1,4 @@
-"""EnerjisahaDA — AppSheet uygulamasının Python (Streamlit) sürümü.
+"""EnerjiSahada — AppSheet uygulamasının Python (Streamlit) sürümü.
 
 Çalıştırma:  streamlit run app.py
 """
@@ -15,7 +15,7 @@ import logic
 import ui
 from schema import DURUMLAR, TABLES
 
-st.set_page_config(page_title="EnerjisahaDA", page_icon="⚡", layout="wide")
+st.set_page_config(page_title="EnerjiSahada", page_icon="⚡", layout="wide")
 db.init_db()
 
 DURUM_RENK = {"BEKLENİYOR": "🟡", "ARIZA GİDERİLİYOR": "🔵", "ONAY BEKLENİYOR": "🟣",
@@ -26,7 +26,7 @@ DURUM_RENK = {"BEKLENİYOR": "🟡", "ARIZA GİDERİLİYOR": "🔵", "ONAY BEKLE
 # Giriş
 # ======================================================================
 def login_page():
-    st.title("⚡ EnerjisahaDA")
+    st.title("⚡ EnerjiSahada")
     st.caption("Saha arıza, bakım ve İSG yönetimi")
     if db.count("Users") == 0:
         st.warning("Henüz kullanıcı yok. Örnek verileri yüklemek için terminalde `python seed.py` çalıştırın "
@@ -541,7 +541,7 @@ def page_data(user):
             if t == "Users":
                 frame = frame.drop(columns=["Password"])
             frame.to_excel(xw, sheet_name=(m.get("sheet") or t)[:31], index=False)
-    st.download_button("Tüm verileri Excel olarak indir", buf.getvalue(), "enerjisaha_yedek.xlsx")
+    st.download_button("Tüm verileri Excel olarak indir", buf.getvalue(), "enerjisahada_yedek.xlsx")
 
     st.subheader("Tablolar")
     t = st.selectbox("Tablo", list(TABLES), format_func=lambda x: f"{TABLES[x]['title']} ({x})")
@@ -571,7 +571,7 @@ def main():
         return
     pages = LEAD_PAGES if user["Role"] == "Lead" else WORKER_PAGES
     with st.sidebar:
-        st.markdown(f"### ⚡ EnerjisahaDA\n{user.get('Name') or ''}  \n`{user['Username']}` · {user['Role']}")
+        st.markdown(f"### ⚡ EnerjiSahada\n{user.get('Name') or ''}  \n`{user['Username']}` · {user['Role']}")
         choice = st.radio("Menü", list(pages), label_visibility="collapsed")
         if user["Role"] == "Worker":
             me = db.get("Users", user["Username"]) or {}

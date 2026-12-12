@@ -1,4 +1,4 @@
-"""EnerjisahaDA veri modeli.
+"""EnerjiSahada veri modeli.
 
 AppSheet uygulamasındaki tablolar ve sütunlar birebir buraya taşındı.
 Sütun adları Google Sheets'teki başlıklarla aynıdır; böylece Sheets'ten
